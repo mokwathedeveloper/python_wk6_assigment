@@ -56,3 +56,67 @@ class SuperSmartphone(Smartphone):
         """
         if self.has_folding_screen:
             print("This is a super smartphone! It has a folding screen.")
+
+
+# --- Activity 2: Polymorphism Challenge ---
+
+# Polymorphism allows objects of different classes to be treated as objects of a common super class.
+# A common way to show this is when different classes share the same method name.
+
+class Vehicle:
+    """
+    A base class for different types of vehicles.
+    While not strictly required for this example, it's good practice
+    to have a base class for polymorphism.
+    """
+    def move(self):
+        """
+        A placeholder move method that will be overridden by subclasses.
+        """
+        print("Vehicle is moving.")
+
+class Car(Vehicle):
+    """
+    Represents a Car. It inherits from Vehicle and provides its own
+    implementation of the move() method.
+    """
+    def move(self):
+        """
+        Overrides the parent method to define how a car moves.
+        """
+        print("Car is Driving on the road.")
+
+class Plane(Vehicle):
+    """
+    Represents a Plane. It inherits from Vehicle and provides its own
+    implementation of the move() method.
+    """
+    def move(self):
+        """
+        Overrides the parent method to define how a plane moves.
+        """
+        print("Plane is Flying in the sky.")
+
+
+# --- Main execution block ---
+# This part of the script will run when the file is executed.
+if __name__ == "__main__":
+    print("--- Smartphone Class Demo ---")
+    # Create an object (instance) of the Smartphone class.
+    my_phone = Smartphone("TechCorp", "Innovate X")
+    my_phone.display_info()
+
+    # Create an object of the SuperSmartphone subclass.
+    my_super_phone = SuperSmartphone("TechCorp", "Foldable Pro", True)
+    my_super_phone.show_super_feature()
+
+    print("\n--- Polymorphism Demo ---")
+    # Create instances of the Car and Plane classes.
+    my_car = Car()
+    my_plane = Plane()
+
+    # The 'for' loop demonstrates polymorphism.
+    # Even though 'vehicle' can be a Car or a Plane, we can call the .move()
+    # method on it, and Python will execute the correct version of the method.
+    for vehicle in [my_car, my_plane]:
+        vehicle.move()
